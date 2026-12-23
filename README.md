@@ -1,6 +1,6 @@
 # AI Chat
 
-[![Version](https://img.shields.io/badge/version-1.3.1-black)](https://github.com/kujolang/ai-chat/releases/tag/v1.3.1)
+[![Version](https://img.shields.io/badge/version-1.3.2-black)](https://github.com/kujolang/ai-chat/releases/tag/v1.3.2)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 
@@ -12,9 +12,9 @@ It is intentionally small enough to clone, inspect, and extend without losing th
 
 For agent and contributor guidance, including canonical examples and search exclusions, see `AGENTS.md`.
 
-## Version 1.3.1
+## Version 1.3.2
 
-This maintenance release supports patched Node 26 with an updated SQLite binding, fixes approval recovery and attention-inbox feedback, and updates markdown parsing. See [the changelog](CHANGELOG.md).
+This maintenance release verifies the AI SDK 1.3.0 bridge on Kujo 1.11.0 and fixes stream shutdown and backpressure. See [the changelog](CHANGELOG.md).
 
 ### Features introduced in 1.3.0
 

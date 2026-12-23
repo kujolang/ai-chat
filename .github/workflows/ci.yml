@@ -46,3 +46,24 @@ jobs:
 
       - name: Run production dependency audit
         run: npm audit --omit=dev
+
+  bridge:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: kujolang/kujo/.github/actions/setup-kujo@82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
+        with:
+          version: v1.11.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: kujolang/ai-sdk
+          ref: d67d9d953dd186834a191df7979dab2d20e9b1cd
+          path: .ci/ai-sdk
+          persist-credentials: false
+      - name: Exercise the offline chat bridge with AI SDK 1.3.0
+        working-directory: .ci/ai-sdk/src
+        shell: bash
+        run: |
+          kujo run "$GITHUB_WORKSPACE/bridge_chat.kujo" -- --payload '{"offline_fixture":true,"provider":"openai","messages":[{"role":"user","content":"hello"}]}' | jq -e '.ok == true and (.output_text | length > 0)'

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 - 2026-12-23
+
+- Verify compatibility with the official Kujo 1.11.0 release.
+- Drain streams after shutdown checkpoint failures, wait for socket capacity and avoid loading attachment contents for metadata requests. Upgrade parse5 to 8.1.1 and refresh semver, the HTTP parser and free-model catalog.
+
 ## [1.3.1] - 2026-10-21
 
 - Stop expired approval loops while preserving approval decisions during execution recovery.
